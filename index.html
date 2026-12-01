@@ -1,36 +1,62 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07110d">
-  <title>FAISAL MD • پنل ربات</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#140d19">
+<title>FAISAL MD — Pairing UI Design</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#100b14;--card:#17111e;--pink:#ef59b4;--cyan:#24cbe4;--gold:#ff9c19;--green:#42df8b;--purple:#c34af2;--muted:#aaa0b3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:26px 14px 40px;background:radial-gradient(ellipse at 50% -10%,#4a1838 0,transparent 42%),linear-gradient(145deg,#160c16,#101a2d 75%);font-family:Vazirmatn,Arial,sans-serif;color:#fff}
+.wrap{width:min(100%,620px);margin:auto}.panel{border:1px solid #ffffff20;border-radius:30px;padding:26px 24px 22px;background:linear-gradient(155deg,#211321ee,#131b30f5);box-shadow:0 24px 80px #0009;overflow:hidden}
+.brand{text-align:center;padding:6px 0 24px}.bolt{margin:0 auto 16px;width:106px;height:106px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#9c48f5,#3478ff);box-shadow:0 12px 35px #743cff55}.brand h1{font-size:clamp(27px,7vw,39px);margin:0;color:#a58aff;font-weight:900;letter-spacing:1px}.brand p{font-size:16px;color:#c2b7cb;margin:5px 0 0}
+.servers{border:1px solid #a12e6b88;border-radius:24px;background:#180f1e88;padding:13px 14px;margin-bottom:20px;max-height:310px;overflow:auto}
+.server{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;background:#281b2b;border:1px solid #ffffff1b;color:#fff;border-radius:18px;padding:17px 18px;margin:0 0 10px;cursor:pointer;font:inherit;transition:.18s}
+.server:last-child{margin-bottom:0}.server.active{border:1.5px solid var(--pink);background:linear-gradient(100deg,#40203c,#251a31);box-shadow:0 0 20px #ef59b422}.server strong{display:block;font-size:16px}.server small{display:block;color:#b9aabb;font-size:12px;margin-top:4px}.choose{color:#cfc4d4;font-size:13px}
+.quick{display:flex;gap:13px;padding:19px 17px;border:1px solid #177b91;border-radius:21px;background:linear-gradient(120deg,#123442,#1d263b);margin:20px 0 24px}.info{font-size:29px;color:var(--cyan);line-height:1}.quick h2{font-size:19px;margin:0 0 6px}.quick p{font-size:14px;line-height:1.8;color:#d1cbd7;margin:0}
+label{display:block;font-size:16px;font-weight:600;margin-bottom:11px}.phone{width:100%;padding:18px 20px;border-radius:18px;background:#24283a;border:2px solid #ffffff20;color:#fff;font:500 20px Vazirmatn;outline:none;direction:ltr;text-align:left}.phone:focus{border-color:#9b71d9}.hint{font-size:12px;color:#aaa1b2;margin:9px 0 20px}
+.generate{width:100%;border:0;border-radius:19px;padding:19px 12px;background:linear-gradient(100deg,#ffab13,#ff7417);color:#fff;font:800 19px Vazirmatn;box-shadow:0 12px 28px #ff861d33;cursor:pointer}
+.result{min-height:112px;margin-top:20px;border:2px solid #ffffff16;border-radius:20px;background:#0d1423;display:grid;place-items:center;text-align:center;padding:20px;color:#a9a3b5;font-size:14px;line-height:1.8}
+.result.ready{border-color:#249d68;background:#102a2a;color:#55e59c}.result strong{font-size:24px;letter-spacing:3px}
+.copy{width:100%;margin-top:17px;border:0;border-radius:19px;padding:19px;background:linear-gradient(100deg,#d735e7,#a43df0);color:#fff;font:800 19px Vazirmatn;cursor:pointer;opacity:.7}
+.copy:disabled{cursor:not-allowed;opacity:.45}
+footer{border-top:1px solid #ffffff1b;margin-top:28px;padding-top:20px;text-align:center;color:#92899d;font-size:12px;line-height:1.8}
+@media(max-width:420px){body{padding:12px 9px 25px}.panel{padding:20px 15px;border-radius:25px}.bolt{width:90px;height:90px}.quick{padding:15px 13px}.quick p{font-size:12px}.server{padding:14px}.brand p{font-size:14px}.generate,.copy{font-size:17px}}
+</style>
 </head>
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">FM</span><span><b>FAISAL MD</b><small>WHATSAPP BOT PANEL</small></span></a>
-    <div class="top-actions"><span class="status"><i id="statusDot"></i><span id="statusText">در حال بررسی سرور…</span></span><button id="refreshBtn" class="refresh">بروزرسانی وضعیت</button></div>
+<div class="wrap"><main class="panel">
+  <header class="brand">
+    <div class="bolt">ϟ</div>
+    <h1>FAISAL MD</h1>
+    <p>Generate Your Pairing Code</p>
   </header>
-  <main class="wrap">
-    <section class="hero">
-      <div><p class="eyebrow">AFGHAN EDITION · CONTROL CENTER</p><h1>پنل مدیریت <em>FAISAL MD</em></h1>
-      <p class="sub">مرکز فرمان‌ها، ابزارها و مدیریت ربات واتساپ</p></div>
-      <div class="hero-badge"><span>✦</span><b>FM</b><small>ROYAL SYSTEM</small></div>
-    </section>
-    <section class="stats">
-      <article class="stat"><small>دسته‌بندی‌ها</small><strong id="categoryCount">0</strong><span>COMMAND GROUPS</span></article>
-      <article class="stat"><small>فرمان‌های فهرست‌شده</small><strong id="commandCount">0</strong><span>COMMAND CATALOG</span></article>
-      <article class="stat"><small>وضعیت سرور</small><strong id="serverStatus">نامشخص</strong><span>LIVE HEALTH CHECK</span></article>
-    </section>
-    <section class="toolbar">
-      <div><h2>فهرست فرمان‌ها</h2><p>جستجو در فرمان‌های موجود</p></div>
-      <input id="search" type="search" placeholder="جستجوی فرمان… مثال: ai یا help" aria-label="جستجوی فرمان">
-    </section>
-    <div id="menu" class="menu-grid"></div>
-    <footer><span>FAISAL MD</span><span>نسخه آغازین پنل · اتصال واقعی نیازمند تنظیم بک‌اند است</span></footer>
-  </main>
-  <script src="/app.js"></script>
-</body>
-</html>
+  <section class="servers" aria-label="انتخاب سرور">
+    <button class="server active" type="button"><span><strong>Server 1</strong><small>● Active: —　　Limit: —/50</small></span><span class="choose">✓ Selected</span></button>
+    <button class="server" type="button"><span><strong>Server 2</strong><small>● Active: —　　Limit: —/50</small></span><span class="choose">Click to select</span></button>
+    <button class="server" type="button"><span><strong>Server 3</strong><small>● Active: —　　Limit: —/50</small></span><span class="choose">Click to select</span></button>
+    <button class="server" type="button"><span><strong>Server 4</strong><small>● Active: —　　Limit: —/50</small></span><span class="choose">Click to select</span></button>
+    <button class="server" type="button"><span><strong>Server 5</strong><small>● Active: —　　Limit: —/50</small></span><span class="choose">Click to select</span></button>
+  </section>
+  <section class="quick"><div class="info">●</div><div><h2>Quick Setup</h2><p>Select a server, enter your WhatsApp number to continue. The real connection will be enabled after the secure backend is configured.</p></div></section>
+  <label for="phone">WhatsApp Number</label>
+  <input class="phone" id="phone" inputmode="numeric" placeholder="937XXXXXXXX" maxlength="15">
+  <p class="hint">💡 Include country code (e.g., 93 for Afghanistan)</p>
+  <button class="generate" id="generate" type="button">⚿ &nbsp; Generate Pair Code</button>
+  <div class="result" id="result">Your connection status will appear here</div>
+  <button class="copy" id="copy" type="button" disabled>▣ &nbsp; Copy Code</button>
+  <footer>© 2026 FAISAL MD<br>Secure Connection Interface</footer>
+</main></div>
+<script>
+document.querySelectorAll('.server').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.server').forEach(x=>{x.classList.remove('active');x.querySelector('.choose').textContent='Click to select'});
+ btn.classList.add('active');btn.querySelector('.choose').textContent='✓ Selected';
+}));
+document.getElementById('generate').addEventListener('click',()=>{
+ const n=document.getElementById('phone').value.trim(),r=document.getElementById('result');
+ if(!/^\\d{8,15}$/.test(n)){r.className='result';r.textContent='Please enter a valid number with country code.';return}
+ r.className='result';r.textContent='Design preview only — secure backend connection is not configured yet. No pairing code has been generated.';
+});
+</script>
+</body></html>
